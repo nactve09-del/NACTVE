@@ -1,1 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANTI CASINO</title>
 
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101014;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    max-width: 430px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+h1 {
+    font-size: 36px;
+    color: #ff4242;
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 35px;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 16px 25px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.primary {
+    background: #ff4242;
+    color: white;
+    width: 85%;
+}
+
+.secondary {
+    background: #292930;
+    color: white;
+}
+
+.screen {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+.wheel {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #ff4242 0deg 90deg,
+        #25252d 90deg 180deg,
+        #ff4242 180deg 270deg,
+        #25252d 270deg 360deg
+    );
+    border: 7px solid white;
+    margin: 30px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    transition: transform 3s cubic-bezier(.15,.7,.2,1);
+}
+
+.message {
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 25px 0;
+}
+
+.lang {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<button class="secondary lang" onclick="changeLang()">RU / EN</button>
+
+<div class="container">
+
+<div id="welcome" class="screen active">
+    <h1>ANTI CASINO</h1>
+    <p class="subtitle">Your time is more valuable.</p>
+    <h2 id="welcomeText">Добро пожаловать!</h2>
+    <button class="primary" onclick="showScreen('subscribe')"
+    id="startBtn">СТАРТ</button>
+</div>
+
+<div id="subscribe" class="screen">
+    <h1>ANTI CASINO</h1>
+    <h2 id="subTitle">Подписка на канал</h2>
+    <p id="subText">Чтобы продолжить, подпишись на наш Telegram-канал.</p>
+
+    <button class="primary" onclick="openChannel()" id="channelBtn">
+        ПОДПИСАТЬСЯ
+    </button>
+
+    <button class="secondary" onclick="showScreen('casino')" id="checkBtn">
+        ПРОВЕРИТЬ
+    </button>
+    <p id="checkInfo"></p>
+</div>
+
+<div id="casino" class="screen">
+    <h1>ANTI CASINO</h1>
+    <p id="casinoText">Попробуй свою удачу...</p>
+
+    <div class="wheel" id="wheel">🎰</div>
+
+    <button class="primary" onclick="spin()" id="spinBtn">
+        КРУТИТЬ
+    </button>
+
+    <div id="result"></div>
+</div>
+
+<div id="again" class="screen">
+    <h1>ANTI CASINO</h1>
+    <div style="font-size:75px">🖕</div>
+    <p class="message" id="againText">
+        Ты ничего не понял?
+    </p>
+    <button class="primary" onclick="showScreen('casino')" id="againBtn">
+        СЫГРАТЬ СНОВА
+    </button>
+    <button class="secondary" onclick="showScreen('exit')" id="exitBtn">
+        ВЫЙТИ
+    </button>
+</div>
+
+<div id="exit" class="screen">
+    <h1>ПОЗДРАВЛЯЕМ!</h1>
+    <div style="font-size:85px">🏆</div>
+    <p class="message" id="exitText">
+        Ты принял правильное решение!
+        Не трать свою жизнь на казино.
+    </p>
+    <div style="font-size:35px">🎉 🎊 🎉</div>
+</div>
+
+</div>
+
+<script>
+let language = "ru";
+let spinning = false;
+
+const texts = {
+ru: {
+welcome: "Добро пожаловать!",
+start: "СТАРТ",
+sub: "Подписка на канал",
+subText: "Чтобы продолжить, подпишись на наш Telegram-канал.",
+channel: "ПОДПИСАТЬСЯ",
+check: "ПРОВЕРИТЬ",
+casino: "Попробуй свою удачу...",
+spin: "КРУТИТЬ",
+warning: "Не трать время на казино. Оно может погубить тебя.",
+again: "Ты ничего не понял?",
+play: "СЫГРАТЬ СНОВА",
+exit: "ВЫЙТИ",
+congrats: "Ты принял правильное решение! Не трать свою жизнь на казино."
+},
+en: {
+welcome: "Welcome!",
+start: "START",
+sub: "Channel subscription",
+subText: "Subscribe to our Telegram channel to continue.",
+channel: "SUBSCRIBE",
+check: "CHECK",
+casino: "Try your luck...",
+spin: "SPIN",
+warning: "Don't waste your time gambling. It can destroy your life.",
+again: "You still don't understand?",
+play: "PLAY AGAIN",
+exit: "EXIT",
+congrats: "You made the right decision! Don't waste your life gambling."
+}
+};
+
+function showScreen(id) {
+document.querySelectorAll(".screen").forEach(s => {
+s.classList.remove("active");
+});
+document.getElementById(id).classList.add("active");
+}
+
+function changeLang() {
+language = language === "ru" ? "en" : "ru";
+const t = texts[language];
+
+welcomeText.innerText = t.welcome;
+startBtn.innerText = t.start;
+subTitle.innerText = t.sub;
+subText.innerText = t.subText;
+channelBtn.innerText = t.channel;
+checkBtn.innerText = t.check;
+casinoText.innerText = t.casino;
+spinBtn.innerText = t.spin;
+againText.innerText = t.again;
+againBtn.innerText = t.play;
+exitBtn.innerText = t.exit;
+exitText.innerText = t.congrats;
+}
+
+function openChannel() {
+window.open("https://t.me/", "_blank");
+}
+
+function spin() {
+if (spinning) return;
+
+spinning = true;
+
+const wheel = document.getElementById("wheel");
+const result = document.getElementById("result");
+
+result.innerHTML = "";
+wheel.innerText = "🎰";
+wheel.style.transform = "rotate(1800deg)";
+
+setTimeout(() => {
+wheel.innerText = "🖕";
+result.innerHTML = `
+<div class="message">
+${texts[language].warning}
+</div>
+<button class="primary" onclick="showScreen('again')">
+${texts[language].play}
+</button>`;
+spinning = false;
+}, 3000);
+}
+</script>
+
+</body>
+</html>
